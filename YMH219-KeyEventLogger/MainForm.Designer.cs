@@ -15,346 +15,325 @@ partial class MainForm
         base.Dispose(disposing);
     }
 
-    private StudioHeaderBar headerBar = null!;
-    private StudioFooterBar footerBar = null!;
-    private Panel pnlWorkspace = null!;
-
-    private Panel pnlStatsRow = null!;
-    private StudioStatTile tileToplam = null!;
-    private StudioStatTile tileKeyDown = null!;
-    private StudioStatTile tileEnSik = null!;
-
-    private StudioCard cardKontrol = null!;
-    private StudioButton btnBaslat = null!;
-    private StudioButton btnDurdur = null!;
-    private StudioButton btnTemizle = null!;
-    private StudioButton btnTxtKaydet = null!;
-    private CheckBox chkKeyUp = null!;
+    // Left Command & Telemetry Rail (Zero horizontal top bar!)
+    private Panel pnlRail = null!;
+    private Label lblBrand = null!;
+    private Label lblSubBrand = null!;
+    private Label lblStatusPill = null!;
+    private MatrixButton btnBaslat = null!;
+    private MatrixButton btnDurdur = null!;
+    private MatrixButton btnTxtKaydet = null!;
+    private MatrixButton btnTemizle = null!;
     private CheckBox chkKeyPress = null!;
+    private CheckBox chkKeyUp = null!;
+    private MatrixKpiTile tileToplam = null!;
+    private MatrixKpiTile tileKeyDown = null!;
+    private MatrixKpiTile tileEnSik = null!;
+    private Label lblIstatistikBaslik = null!;
+    private ListBox lstEnSikTuslar = null!;
 
-    private StudioCard cardTestFiltre = null!;
+    // Right Dark Matrix Stream Stage
+    private Panel pnlRight = null!;
+    private Panel pnlSandboxStrip = null!;
     private Label lblTest = null!;
-    private StudioTextBox txtTestAlani = null!;
+    private MatrixTextInput txtTestAlani = null!;
     private Label lblFiltre = null!;
     private DateTimePicker dtpBaslangic = null!;
     private DateTimePicker dtpBitis = null!;
     private ComboBox cmbOlayTuru = null!;
-    private StudioButton btnFiltrele = null!;
-    private StudioButton btnTumunuGoster = null!;
-
-    private SplitContainer splitAna = null!;
-    private StudioCard cardKayitlar = null!;
-    private Label lblKayitlarBaslik = null!;
+    private MatrixButton btnFiltrele = null!;
+    private MatrixButton btnTumunuGoster = null!;
+    private Panel pnlStreamContainer = null!;
+    private Label lblStreamHeader = null!;
     private ListBox lstOlaylar = null!;
-    private StudioCard cardIstatistik = null!;
-    private Label lblIstatistikBaslik = null!;
-    private ListBox lstEnSikTuslar = null!;
+    private Label lblScopeBanner = null!;
 
     private void InitializeComponent()
     {
-        headerBar = new StudioHeaderBar();
-        footerBar = new StudioFooterBar();
-        pnlWorkspace = new Panel();
-
-        pnlStatsRow = new Panel();
-        tileToplam = new StudioStatTile();
-        tileKeyDown = new StudioStatTile();
-        tileEnSik = new StudioStatTile();
-
-        cardKontrol = new StudioCard();
-        btnBaslat = new StudioButton();
-        btnDurdur = new StudioButton();
-        btnTemizle = new StudioButton();
-        btnTxtKaydet = new StudioButton();
-        chkKeyUp = new CheckBox();
+        pnlRail = new Panel();
+        lblBrand = new Label();
+        lblSubBrand = new Label();
+        lblStatusPill = new Label();
+        btnBaslat = new MatrixButton();
+        btnDurdur = new MatrixButton();
+        btnTxtKaydet = new MatrixButton();
+        btnTemizle = new MatrixButton();
         chkKeyPress = new CheckBox();
+        chkKeyUp = new CheckBox();
+        tileToplam = new MatrixKpiTile();
+        tileKeyDown = new MatrixKpiTile();
+        tileEnSik = new MatrixKpiTile();
+        lblIstatistikBaslik = new Label();
+        lstEnSikTuslar = new ListBox();
 
-        cardTestFiltre = new StudioCard();
+        pnlRight = new Panel();
+        pnlSandboxStrip = new Panel();
         lblTest = new Label();
-        txtTestAlani = new StudioTextBox();
+        txtTestAlani = new MatrixTextInput();
         lblFiltre = new Label();
         dtpBaslangic = new DateTimePicker();
         dtpBitis = new DateTimePicker();
         cmbOlayTuru = new ComboBox();
-        btnFiltrele = new StudioButton();
-        btnTumunuGoster = new StudioButton();
-
-        splitAna = new SplitContainer();
-        cardKayitlar = new StudioCard();
-        lblKayitlarBaslik = new Label();
+        btnFiltrele = new MatrixButton();
+        btnTumunuGoster = new MatrixButton();
+        pnlStreamContainer = new Panel();
+        lblStreamHeader = new Label();
         lstOlaylar = new ListBox();
-        cardIstatistik = new StudioCard();
-        lblIstatistikBaslik = new Label();
-        lstEnSikTuslar = new ListBox();
+        lblScopeBanner = new Label();
 
-        pnlWorkspace.SuspendLayout();
-        pnlStatsRow.SuspendLayout();
-        cardKontrol.SuspendLayout();
-        cardTestFiltre.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)splitAna).BeginInit();
-        splitAna.Panel1.SuspendLayout();
-        splitAna.Panel2.SuspendLayout();
-        splitAna.SuspendLayout();
-        cardKayitlar.SuspendLayout();
-        cardIstatistik.SuspendLayout();
+        pnlRail.SuspendLayout();
+        pnlRight.SuspendLayout();
+        pnlSandboxStrip.SuspendLayout();
+        pnlStreamContainer.SuspendLayout();
         SuspendLayout();
 
-        // Hero Header
-        headerBar.IconKind = StudioIconKind.Keyboard;
-        headerBar.IconAccent = StudioTheme.Violet;
-        headerBar.Title = "Key Event Telemetry";
-        headerBar.Subtitle = "Eğitsel Kapsam: Global hook içermez — yalnızca bu pencere odaktayken yerel olayları izler";
-        headerBar.BadgeText = "Kayıt Durduruldu";
-
-        // Workspace
-        pnlWorkspace.Dock = DockStyle.Fill;
-        pnlWorkspace.BackColor = StudioTheme.AppCanvas;
-        pnlWorkspace.Padding = new Padding(18, 14, 18, 14);
-        pnlWorkspace.Controls.Add(splitAna);
-        pnlWorkspace.Controls.Add(cardTestFiltre);
-        pnlWorkspace.Controls.Add(cardKontrol);
-        pnlWorkspace.Controls.Add(pnlStatsRow);
-
-        // KPI Row
-        pnlStatsRow.Dock = DockStyle.Top;
-        pnlStatsRow.BackColor = StudioTheme.AppCanvas;
-        pnlStatsRow.Height = 78;
-        pnlStatsRow.Padding = new Padding(0, 0, 0, 10);
-        pnlStatsRow.Controls.AddRange(new Control[] { tileToplam, tileKeyDown, tileEnSik });
-        pnlStatsRow.Resize += (_, _) =>
+        // Left Command Rail (310px dark obsidian sidebar)
+        pnlRail.Dock = DockStyle.Left;
+        pnlRail.Width = 310;
+        pnlRail.BackColor = MatrixTheme.RailBg;
+        pnlRail.Padding = new Padding(16);
+        pnlRail.Controls.AddRange(new Control[]
         {
-            int w = pnlStatsRow.ClientSize.Width;
-            int tileW = (w - 24) / 3;
-            tileToplam.Width = tileW;
-            tileKeyDown.Left = tileW + 12;
-            tileKeyDown.Width = tileW;
-            tileEnSik.Left = (tileW + 12) * 2;
-            tileEnSik.Width = w - tileEnSik.Left;
+            lblBrand, lblSubBrand, lblStatusPill,
+            btnBaslat, btnDurdur, btnTxtKaydet, btnTemizle,
+            chkKeyPress, chkKeyUp,
+            tileToplam, tileKeyDown, tileEnSik,
+            lblIstatistikBaslik, lstEnSikTuslar
+        });
+        pnlRail.Resize += (_, _) =>
+        {
+            lstEnSikTuslar.Height = Math.Max(100, pnlRail.ClientSize.Height - lstEnSikTuslar.Top - 14);
         };
 
-        tileToplam.Location = new Point(0, 0);
-        tileToplam.Size = new Size(320, 68);
-        tileToplam.AccentColor = StudioTheme.RoyalBlue;
-        tileToplam.Caption = "Toplam Olay";
-        tileToplam.ValueText = "0";
+        lblBrand.Location = new Point(16, 14);
+        lblBrand.Size = new Size(278, 24);
+        lblBrand.Font = new Font("Consolas", 12F, FontStyle.Bold);
+        lblBrand.ForeColor = MatrixTheme.CyanBright;
+        lblBrand.Text = "KEYMATRIX // TELEMETRY";
 
-        tileKeyDown.Location = new Point(332, 0);
-        tileKeyDown.Size = new Size(320, 68);
-        tileKeyDown.AccentColor = StudioTheme.Emerald;
-        tileKeyDown.Caption = "KeyDown Sayısı";
-        tileKeyDown.ValueText = "0";
+        lblSubBrand.Location = new Point(16, 38);
+        lblSubBrand.Size = new Size(278, 18);
+        lblSubBrand.Font = new Font("Segoe UI", 8.2F);
+        lblSubBrand.ForeColor = MatrixTheme.TextMuted;
+        lblSubBrand.Text = "Yalnızca Aktif Pencere Odaklı İzleme";
 
-        tileEnSik.Location = new Point(664, 0);
-        tileEnSik.Size = new Size(320, 68);
-        tileEnSik.AccentColor = StudioTheme.Violet;
-        tileEnSik.Caption = "En Sık Basılan Tuş";
-        tileEnSik.ValueText = "-";
+        lblStatusPill.Location = new Point(16, 62);
+        lblStatusPill.Size = new Size(278, 28);
+        lblStatusPill.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+        lblStatusPill.BackColor = MatrixTheme.RoseSoft;
+        lblStatusPill.ForeColor = Color.FromArgb(254, 205, 211);
+        lblStatusPill.TextAlign = ContentAlignment.MiddleCenter;
+        lblStatusPill.Text = "KAYIT DURDURULDU";
 
-        // Control Card (TabStop = false so Space/Enter never trigger buttons while logging)
-        cardKontrol.Dock = DockStyle.Top;
-        cardKontrol.Height = 64;
-        cardKontrol.Padding = new Padding(14, 12, 14, 12);
-        cardKontrol.Controls.AddRange(new Control[]
-        {
-            btnBaslat, btnDurdur, btnTemizle, btnTxtKaydet, chkKeyUp, chkKeyPress
-        });
-
-        btnBaslat.Variant = StudioButtonVariant.Success;
-        btnBaslat.Glyph = StudioGlyph.Play;
-        btnBaslat.Location = new Point(14, 13);
-        btnBaslat.Size = new Size(116, 38);
-        btnBaslat.TabStop = false;
+        btnBaslat.Variant = MatrixVariant.Emerald;
+        btnBaslat.Glyph = MatrixGlyph.Play;
+        btnBaslat.Location = new Point(16, 100);
+        btnBaslat.Size = new Size(134, 36);
         btnBaslat.Text = "Başlat";
         btnBaslat.Click += BtnBaslat_Click;
 
-        btnDurdur.Variant = StudioButtonVariant.Destructive;
-        btnDurdur.Glyph = StudioGlyph.Stop;
-        btnDurdur.Location = new Point(138, 13);
-        btnDurdur.Size = new Size(116, 38);
+        btnDurdur.Variant = MatrixVariant.Rose;
+        btnDurdur.Glyph = MatrixGlyph.Stop;
+        btnDurdur.Location = new Point(158, 100);
+        btnDurdur.Size = new Size(136, 36);
         btnDurdur.Enabled = false;
-        btnDurdur.TabStop = false;
         btnDurdur.Text = "Durdur";
         btnDurdur.Click += BtnDurdur_Click;
 
-        btnTemizle.Variant = StudioButtonVariant.Secondary;
-        btnTemizle.Glyph = StudioGlyph.Trash;
-        btnTemizle.Location = new Point(262, 13);
-        btnTemizle.Size = new Size(112, 38);
-        btnTemizle.TabStop = false;
-        btnTemizle.Text = "Temizle";
-        btnTemizle.Click += BtnTemizle_Click;
-
-        btnTxtKaydet.Variant = StudioButtonVariant.Primary;
-        btnTxtKaydet.Glyph = StudioGlyph.Export;
-        btnTxtKaydet.Location = new Point(382, 13);
-        btnTxtKaydet.Size = new Size(134, 38);
-        btnTxtKaydet.TabStop = false;
-        btnTxtKaydet.Text = ".txt Kaydet";
+        btnTxtKaydet.Variant = MatrixVariant.Cyan;
+        btnTxtKaydet.Glyph = MatrixGlyph.Export;
+        btnTxtKaydet.Location = new Point(16, 144);
+        btnTxtKaydet.Size = new Size(156, 34);
+        btnTxtKaydet.Text = ".txt Dışa Aktar";
         btnTxtKaydet.Click += BtnTxtKaydet_Click;
 
-        chkKeyUp.AutoSize = true;
-        chkKeyUp.Checked = false;
-        chkKeyUp.TabStop = false;
-        chkKeyUp.Font = new Font("Segoe UI", 9.5F);
-        chkKeyUp.ForeColor = StudioTheme.TextPrimary;
-        chkKeyUp.Location = new Point(540, 22);
-        chkKeyUp.Text = "KeyUp olaylarını yakala";
+        btnTemizle.Variant = MatrixVariant.Ghost;
+        btnTemizle.Glyph = MatrixGlyph.Trash;
+        btnTemizle.Location = new Point(180, 144);
+        btnTemizle.Size = new Size(114, 34);
+        btnTemizle.Text = "Temizle";
+        btnTemizle.Click += BtnTemizle_Click;
 
         chkKeyPress.AutoSize = true;
         chkKeyPress.Checked = true;
         chkKeyPress.TabStop = false;
-        chkKeyPress.Font = new Font("Segoe UI", 9.5F);
-        chkKeyPress.ForeColor = StudioTheme.TextPrimary;
-        chkKeyPress.Location = new Point(718, 22);
-        chkKeyPress.Text = "KeyPress karakterlerini yakala";
+        chkKeyPress.Font = new Font("Segoe UI", 8.5F);
+        chkKeyPress.ForeColor = MatrixTheme.TextDim;
+        chkKeyPress.Location = new Point(16, 188);
+        chkKeyPress.Text = "KeyPress yakala";
 
-        // Test & Filter Card
-        cardTestFiltre.Dock = DockStyle.Top;
-        cardTestFiltre.Height = 112;
-        cardTestFiltre.Padding = new Padding(14, 12, 14, 12);
-        cardTestFiltre.Controls.AddRange(new Control[]
-        {
-            lblTest, txtTestAlani, lblFiltre, dtpBaslangic, dtpBitis, cmbOlayTuru, btnFiltrele, btnTumunuGoster
-        });
-        cardTestFiltre.Resize += (_, _) =>
-        {
-            int w = Math.Max(400, cardTestFiltre.ClientSize.Width - 28);
-            txtTestAlani.Width = Math.Max(200, w - 134);
-        };
+        chkKeyUp.AutoSize = true;
+        chkKeyUp.Checked = false;
+        chkKeyUp.TabStop = false;
+        chkKeyUp.Font = new Font("Segoe UI", 8.5F);
+        chkKeyUp.ForeColor = MatrixTheme.TextDim;
+        chkKeyUp.Location = new Point(158, 188);
+        chkKeyUp.Text = "KeyUp yakala";
 
-        lblTest.Location = new Point(14, 18);
-        lblTest.Size = new Size(126, 22);
-        lblTest.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-        lblTest.ForeColor = StudioTheme.TextSecondary;
-        lblTest.Text = "Test Yazım Alanı";
+        tileToplam.Location = new Point(16, 218);
+        tileToplam.Size = new Size(278, 54);
+        tileToplam.AccentColor = MatrixTheme.Cyan;
+        tileToplam.Caption = "Toplam Olay";
+        tileToplam.ValueText = "0";
 
-        txtTestAlani.Location = new Point(146, 10);
-        txtTestAlani.Size = new Size(824, 38);
-        txtTestAlani.PlaceholderText = "Başlat'a bastıktan sonra klavye olaylarını görmek için buraya yazın...";
+        tileKeyDown.Location = new Point(16, 278);
+        tileKeyDown.Size = new Size(278, 54);
+        tileKeyDown.AccentColor = MatrixTheme.Emerald;
+        tileKeyDown.Caption = "KeyDown Sayısı";
+        tileKeyDown.ValueText = "0";
 
-        lblFiltre.Location = new Point(14, 66);
-        lblFiltre.Size = new Size(126, 22);
-        lblFiltre.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-        lblFiltre.ForeColor = StudioTheme.TextSecondary;
-        lblFiltre.Text = "Zaman ve Tür";
+        tileEnSik.Location = new Point(16, 338);
+        tileEnSik.Size = new Size(278, 54);
+        tileEnSik.AccentColor = MatrixTheme.Violet;
+        tileEnSik.Caption = "En Sık Basılan Tuş";
+        tileEnSik.ValueText = "-";
 
-        dtpBaslangic.Format = DateTimePickerFormat.Custom;
-        dtpBaslangic.CustomFormat = "dd.MM.yyyy HH:mm:ss";
-        dtpBaslangic.Font = new Font("Segoe UI", 9F);
-        dtpBaslangic.TabStop = false;
-        dtpBaslangic.Location = new Point(146, 62);
-        dtpBaslangic.Size = new Size(168, 26);
+        lblIstatistikBaslik.Location = new Point(16, 404);
+        lblIstatistikBaslik.Size = new Size(278, 20);
+        lblIstatistikBaslik.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+        lblIstatistikBaslik.ForeColor = MatrixTheme.CyanBright;
+        lblIstatistikBaslik.Text = "TUŞ FREKANS ANALİZİ";
 
-        dtpBitis.Format = DateTimePickerFormat.Custom;
-        dtpBitis.CustomFormat = "dd.MM.yyyy HH:mm:ss";
-        dtpBitis.Font = new Font("Segoe UI", 9F);
-        dtpBitis.TabStop = false;
-        dtpBitis.Location = new Point(322, 62);
-        dtpBitis.Size = new Size(168, 26);
-
-        cmbOlayTuru.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbOlayTuru.Font = new Font("Segoe UI", 9F);
-        cmbOlayTuru.TabStop = false;
-        cmbOlayTuru.Location = new Point(498, 62);
-        cmbOlayTuru.Size = new Size(146, 26);
-        cmbOlayTuru.Items.AddRange(new object[] { "Tüm Olaylar", "KeyDown", "KeyPress", "KeyUp" });
-        cmbOlayTuru.SelectedIndex = 0;
-
-        btnFiltrele.Variant = StudioButtonVariant.Secondary;
-        btnFiltrele.Glyph = StudioGlyph.Filter;
-        btnFiltrele.Location = new Point(654, 58);
-        btnFiltrele.Size = new Size(106, 34);
-        btnFiltrele.TabStop = false;
-        btnFiltrele.Text = "Filtrele";
-        btnFiltrele.Click += BtnFiltrele_Click;
-
-        btnTumunuGoster.Variant = StudioButtonVariant.Ghost;
-        btnTumunuGoster.Glyph = StudioGlyph.Refresh;
-        btnTumunuGoster.Location = new Point(768, 58);
-        btnTumunuGoster.Size = new Size(156, 34);
-        btnTumunuGoster.TabStop = false;
-        btnTumunuGoster.Text = "Tümünü Göster";
-        btnTumunuGoster.Click += BtnTumunuGoster_Click;
-
-        // SplitContainer
-        splitAna.Dock = DockStyle.Fill;
-        splitAna.BackColor = StudioTheme.AppCanvas;
-        splitAna.SplitterDistance = 640;
-        splitAna.SplitterWidth = 14;
-        splitAna.Panel1.BackColor = StudioTheme.AppCanvas;
-        splitAna.Panel1.Padding = new Padding(0, 12, 0, 0);
-        splitAna.Panel2.BackColor = StudioTheme.AppCanvas;
-        splitAna.Panel2.Padding = new Padding(0, 12, 0, 0);
-        splitAna.Panel1.Controls.Add(cardKayitlar);
-        splitAna.Panel2.Controls.Add(cardIstatistik);
-
-        cardKayitlar.Dock = DockStyle.Fill;
-        cardKayitlar.Padding = new Padding(16, 14, 16, 14);
-        cardKayitlar.Controls.Add(lstOlaylar);
-        cardKayitlar.Controls.Add(lblKayitlarBaslik);
-
-        lblKayitlarBaslik.Dock = DockStyle.Top;
-        lblKayitlarBaslik.Height = 28;
-        lblKayitlarBaslik.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-        lblKayitlarBaslik.ForeColor = StudioTheme.TextPrimary;
-        lblKayitlarBaslik.Text = "Canlı Tuş Olayı Akışı";
-
-        lstOlaylar.Dock = DockStyle.Fill;
-        lstOlaylar.BorderStyle = BorderStyle.None;
-        lstOlaylar.BackColor = StudioTheme.CardSurface;
-        lstOlaylar.DrawMode = DrawMode.OwnerDrawFixed;
-        lstOlaylar.ItemHeight = 34;
-        lstOlaylar.IntegralHeight = false;
-        lstOlaylar.DrawItem += LstOlaylar_DrawItem;
-
-        cardIstatistik.Dock = DockStyle.Fill;
-        cardIstatistik.Padding = new Padding(16, 14, 16, 14);
-        cardIstatistik.Controls.Add(lstEnSikTuslar);
-        cardIstatistik.Controls.Add(lblIstatistikBaslik);
-
-        lblIstatistikBaslik.Dock = DockStyle.Top;
-        lblIstatistikBaslik.Height = 28;
-        lblIstatistikBaslik.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-        lblIstatistikBaslik.ForeColor = StudioTheme.TextPrimary;
-        lblIstatistikBaslik.Text = "En Sık Basılan Tuşlar (Frekans)";
-
-        lstEnSikTuslar.Dock = DockStyle.Fill;
+        lstEnSikTuslar.Location = new Point(16, 428);
+        lstEnSikTuslar.Size = new Size(278, 250);
         lstEnSikTuslar.BorderStyle = BorderStyle.None;
-        lstEnSikTuslar.BackColor = StudioTheme.CardSurface;
+        lstEnSikTuslar.BackColor = MatrixTheme.RailBg;
         lstEnSikTuslar.DrawMode = DrawMode.OwnerDrawFixed;
         lstEnSikTuslar.ItemHeight = 36;
         lstEnSikTuslar.IntegralHeight = false;
+        lstEnSikTuslar.TabStop = false;
         lstEnSikTuslar.DrawItem += LstEnSikTuslar_DrawItem;
+
+        // Right Matrix Stream Stage
+        pnlRight.Dock = DockStyle.Fill;
+        pnlRight.BackColor = MatrixTheme.MatrixBg;
+        pnlRight.Padding = new Padding(16);
+        pnlRight.Controls.Add(pnlStreamContainer);
+        pnlRight.Controls.Add(pnlSandboxStrip);
+        pnlRight.Controls.Add(lblScopeBanner);
+
+        // Top inline Test + Filter strip inside right pane (no app-wide banner bar)
+        pnlSandboxStrip.Dock = DockStyle.Top;
+        pnlSandboxStrip.Height = 92;
+        pnlSandboxStrip.BackColor = MatrixTheme.RailBg;
+        pnlSandboxStrip.Padding = new Padding(14);
+        pnlSandboxStrip.Controls.AddRange(new Control[]
+        {
+            lblTest, txtTestAlani, lblFiltre, dtpBaslangic, dtpBitis, cmbOlayTuru, btnFiltrele, btnTumunuGoster
+        });
+        pnlSandboxStrip.Resize += (_, _) =>
+        {
+            int w = pnlSandboxStrip.ClientSize.Width;
+            txtTestAlani.Width = Math.Max(180, w - 128);
+            btnTumunuGoster.Left = Math.Max(540, w - btnTumunuGoster.Width - 14);
+            btnFiltrele.Left = btnTumunuGoster.Left - btnFiltrele.Width - 8;
+        };
+
+        lblTest.Location = new Point(14, 15);
+        lblTest.Size = new Size(100, 20);
+        lblTest.Font = new Font("Segoe UI", 8.8F, FontStyle.Bold);
+        lblTest.ForeColor = MatrixTheme.TextDim;
+        lblTest.Text = "Test Alanı";
+
+        txtTestAlani.Location = new Point(116, 10);
+        txtTestAlani.Size = new Size(580, 32);
+        txtTestAlani.PlaceholderText = "Başlat'a bastıktan sonra klavye olaylarını üretmek için buraya yazın...";
+
+        lblFiltre.Location = new Point(14, 55);
+        lblFiltre.Size = new Size(100, 20);
+        lblFiltre.Font = new Font("Segoe UI", 8.8F, FontStyle.Bold);
+        lblFiltre.ForeColor = MatrixTheme.TextDim;
+        lblFiltre.Text = "Zaman / Tür";
+
+        dtpBaslangic.Format = DateTimePickerFormat.Custom;
+        dtpBaslangic.CustomFormat = "dd.MM HH:mm:ss";
+        dtpBaslangic.Font = new Font("Segoe UI", 8.5F);
+        dtpBaslangic.TabStop = false;
+        dtpBaslangic.Location = new Point(116, 52);
+        dtpBaslangic.Size = new Size(124, 24);
+
+        dtpBitis.Format = DateTimePickerFormat.Custom;
+        dtpBitis.CustomFormat = "dd.MM HH:mm:ss";
+        dtpBitis.Font = new Font("Segoe UI", 8.5F);
+        dtpBitis.TabStop = false;
+        dtpBitis.Location = new Point(246, 52);
+        dtpBitis.Size = new Size(124, 24);
+
+        cmbOlayTuru.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbOlayTuru.BackColor = MatrixTheme.InputBg;
+        cmbOlayTuru.ForeColor = MatrixTheme.TextBright;
+        cmbOlayTuru.Font = new Font("Segoe UI", 8.8F);
+        cmbOlayTuru.TabStop = false;
+        cmbOlayTuru.Location = new Point(378, 52);
+        cmbOlayTuru.Size = new Size(116, 26);
+        cmbOlayTuru.Items.AddRange(new object[] { "Tüm Olaylar", "KeyDown", "KeyPress", "KeyUp" });
+        cmbOlayTuru.SelectedIndex = 0;
+
+        btnFiltrele.Variant = MatrixVariant.Secondary;
+        btnFiltrele.Glyph = MatrixGlyph.Filter;
+        btnFiltrele.Location = new Point(504, 48);
+        btnFiltrele.Size = new Size(92, 32);
+        btnFiltrele.Text = "Filtrele";
+        btnFiltrele.Click += BtnFiltrele_Click;
+
+        btnTumunuGoster.Variant = MatrixVariant.Ghost;
+        btnTumunuGoster.Glyph = MatrixGlyph.Refresh;
+        btnTumunuGoster.Location = new Point(602, 48);
+        btnTumunuGoster.Size = new Size(96, 32);
+        btnTumunuGoster.Text = "Tümü";
+        btnTumunuGoster.Click += BtnTumunuGoster_Click;
+
+        // Live Log Matrix Stream
+        pnlStreamContainer.Dock = DockStyle.Fill;
+        pnlStreamContainer.BackColor = MatrixTheme.MatrixBg;
+        pnlStreamContainer.Padding = new Padding(0, 12, 0, 8);
+        pnlStreamContainer.Controls.Add(lstOlaylar);
+        pnlStreamContainer.Controls.Add(lblStreamHeader);
+
+        lblStreamHeader.Dock = DockStyle.Top;
+        lblStreamHeader.Height = 26;
+        lblStreamHeader.Font = new Font("Consolas", 9.5F, FontStyle.Bold);
+        lblStreamHeader.ForeColor = MatrixTheme.CyanBright;
+        lblStreamHeader.Text = ">> CANLI KLAVYE OLAY AKISI (TIMESTAMP  |  EVENT  |  KEYCAP  |  DETAIL)";
+
+        lstOlaylar.Dock = DockStyle.Fill;
+        lstOlaylar.BorderStyle = BorderStyle.None;
+        lstOlaylar.BackColor = MatrixTheme.MatrixBg;
+        lstOlaylar.DrawMode = DrawMode.OwnerDrawFixed;
+        lstOlaylar.ItemHeight = 36;
+        lstOlaylar.IntegralHeight = false;
+        lstOlaylar.TabStop = false;
+        lstOlaylar.DrawItem += LstOlaylar_DrawItem;
+
+        lblScopeBanner.Dock = DockStyle.Bottom;
+        lblScopeBanner.Height = 24;
+        lblScopeBanner.Font = new Font("Consolas", 8.5F);
+        lblScopeBanner.ForeColor = MatrixTheme.TextMuted;
+        lblScopeBanner.TextAlign = ContentAlignment.MiddleLeft;
+        lblScopeBanner.Text = "[GUVENLI MOD] Global sistem hook'u yoktur; yalnizca bu pencere odakliyken tus kaydi yapilir.";
 
         // MainForm
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        BackColor = StudioTheme.AppCanvas;
-        ClientSize = new Size(1020, 700);
-        MinimumSize = new Size(880, 560);
+        BackColor = MatrixTheme.MatrixBg;
+        ClientSize = new Size(1060, 700);
+        MinimumSize = new Size(900, 560);
         KeyPreview = true;
-        Controls.Add(pnlWorkspace);
-        Controls.Add(footerBar);
-        Controls.Add(headerBar);
+        Controls.Add(pnlRight);
+        Controls.Add(pnlRail);
         Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "YMH 219 — Key Event Telemetry (Eğitsel)";
+        Text = "YMH 219 — KeyMatrix Event Telemetry (Eğitsel)";
         Load += MainForm_Load;
         KeyDown += MainForm_KeyDown;
         KeyUp += MainForm_KeyUp;
         KeyPress += MainForm_KeyPress;
 
-        pnlWorkspace.ResumeLayout(false);
-        pnlStatsRow.ResumeLayout(false);
-        cardKontrol.ResumeLayout(false);
-        cardKontrol.PerformLayout();
-        cardTestFiltre.ResumeLayout(false);
-        splitAna.Panel1.ResumeLayout(false);
-        splitAna.Panel2.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)splitAna).EndInit();
-        splitAna.ResumeLayout(false);
-        cardKayitlar.ResumeLayout(false);
-        cardIstatistik.ResumeLayout(false);
+        pnlRail.ResumeLayout(false);
+        pnlRail.PerformLayout();
+        pnlRight.ResumeLayout(false);
+        pnlSandboxStrip.ResumeLayout(false);
+        pnlStreamContainer.ResumeLayout(false);
         ResumeLayout(false);
     }
 }
