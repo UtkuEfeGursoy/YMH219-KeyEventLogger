@@ -1,7 +1,7 @@
-# YMH 219 — Key Event Telemetry (Eğitsel Key Event Logger)
+# YMH 219 — KeyMatrix Telemetry (Eğitsel Key Event Logger)
 
 ## Proje Adı ve Kısa Açıklama
-**YMH219-KeyEventLogger**, Nesne Tabanlı Programlama (YMH 219) dersi kapsamında C# ve Windows Forms kullanılarak geliştirilmiş, yalnızca kendi penceresi odaktayken `KeyDown`, `KeyPress` ve `KeyUp` olaylarını izleyen eğitsel bir klavye olay izleme uygulamasıdır.
+**YMH219-KeyEventLogger**, Nesne Tabanlı Programlama (YMH 219) dersi kapsamında C# ve Windows Forms kullanılarak geliştirilmiş, yalnızca kendi penceresi odaktayken `KeyDown`, `KeyPress` ve `KeyUp` olaylarını izleyen eğitsel bir klavye olay telemetri uygulamasıdır. **v3.0 KeyMatrix Mimarisi** güncellemesiyle yatay üst bar kaldırılmış; sol koyu komut/telemetri rayı ve sağ canlı olay akışından oluşan iki bölmeli koyu terminal düzenine geçilmiştir.
 
 ## Güvenlik ve Kapsam Sınırı
 Bu proje gerçek bir sistem keylogger'ı **değildir**:
@@ -11,7 +11,7 @@ Bu proje gerçek bir sistem keylogger'ı **değildir**:
 
 ## Kullanılan Teknoloji ve NuGet Paketleri
 - **Dil ve Çatı:** C# 12 / .NET 8 (`net8.0-windows`)
-- **Arayüz:** Windows Forms + Özel GDI+ `StudioControls`
+- **Arayüz:** Windows Forms + Özel GDI+ `MatrixControls` (`MatrixButton`, `MatrixKpiTile`, `MatrixTextInput`)
 - **Dosya İşlemleri:** `System.IO.StreamWriter`
 - **Harici NuGet Paketi:** Yok
 
@@ -23,25 +23,27 @@ dotnet run --project YMH219-KeyEventLogger/YMH219-KeyEventLogger.csproj
 ```
 
 ## Uygulamanın Temel Özellikleri
-- **Odak Kontrollü Tuş İzleme:** `Başlat` / `Durdur` / `Temizle` kontrolleri ve canlı kayıt durum rozeti.
-- **Zaman & Olay Türü Filtreleme:** Tarih/saat aralığına ek olarak olay türüne (`Tüm Olaylar`, `KeyDown`, `KeyPress`, `KeyUp`) göre filtreleme.
-- **Canlı İstatistikler:** `Toplam Olay`, `KeyDown Sayısı`, `En Sık Basılan Tuş` KPI kartları ve yatay frekans çubukları.
+- **Odak Kontrollü Tuş İzleme:** Sol rayda `Başlat` / `Durdur` / `Temizle`, `.txt Dışa Aktar` ve `KeyPress`/`KeyUp` filtre anahtarları.
+- **Zaman & Olay Türü Filtreleme:** Sağ üst test ve filtre şeridinden tarih/saat aralığına ek olarak olay türüne (`Tüm Olaylar`, `KeyDown`, `KeyPress`, `KeyUp`) göre filtreleme.
+- **Canlı İstatistikler & Neon Frekans Çubukları:** `Toplam Olay`, `KeyDown Sayısı`, `En Sık Tuş` kutucukları ve Camgöbeği (`#06B6D4`) yatay frekans analizi.
 - **.txt Dışa Aktarma:** Kayıtları `StreamWriter` ile sekme-ayrımlı `.txt` raporuna aktarma.
 
-## Tasarım Mimarisi ve Metrikleri (Studio Pro UI)
-- **Izgara ve Boşluk Sistemi:** `18px` dış boşluk, 3'lü `68px` KPI şeridi, `14px` kart boşluğu, özel çizimli `34px` olay satırları.
-- **Görsel Kodlama:** `KeyDown` (Kraliyet Mavisi `#2563EB`), `KeyPress` (Menekşe `#7C3AED`), `KeyUp` (Kehribar `#D97706`) rozetleri ve tuş başlığı (`Keycap`) kutucukları.
+## Tasarım Mimarisi ve Metrikleri (Dark Cyber Matrix Split-Terminal)
+- **Yatay Üst Barsız İki Sütunlu Terminal:**
+  1. **Sol Komut ve Telemetri Rayı (`310px`, `#111827`):** Marka bloğu, canlı kayıt durum rozeti (`KAYIT AKTİF` / `KAYIT DURDURULDU`), kontrol butonları, KPI kutuları ve frekans listesi.
+  2. **Sağ Olay Akış Matrisi (`#0B0F19`):** Mekanik tuş rozetleri (`Keycap`), `KeyDown` (`#06B6D4` Camgöbeği), `KeyPress` (`#8B5CF6` Menekşe), `KeyUp` (`#F59E0B` Kehribar) kapsülleri ve altta tek satırlık güvenlik kapsam bildirimi.
+- **Odak Güvenliği:** Tüm kontrol butonlarında `TabStop = false` ayarlıdır; böylece kayıt sırasında `Space` veya `Enter` tuşları butonları tetiklemez.
 
-## Değişiklik Geçmişi / Neler Değişti (v2.0)
-- **Odak Hatası Düzeltmesi:** Kayıt sırasında `Space` veya `Enter` tuşuna basıldığında butonların yanlışlıkla tetiklenmesini önlemek için tüm kontrol butonlarında `TabStop = false` uygulandı.
-- **Yeni Filtre & Görselleştirme:** Olay türü filtresi (`cmbOlayTuru`), 3'lü KPI kartları, renkli `Keycap` olay satırları ve yatay frekans çubuklu istatistik paneli eklendi.
+## Son Güncelleme — Neler Değişti (v3.0)?
+- **Yatay Üst Bar Kaldırıldı:** Koyu Siber Matris (`MatrixControls.cs`) sol komut rayı + sağ terminal düzeni sıfırdan tasarlandı.
+- **Türkçe Karakter ve E2E Doğrulama:** `tr-TR` kültürüne uygun büyük harf (`İ`/`I`) KPI başlıkları düzeltildi; kayıt başlatma, olay biriktirme, en sık tuş sıralaması, tarih/tür filtreleme ve `.txt` dışa aktarma uçtan uca test edildi.
 
 ## Ekran Görüntüleri
 
-### Başlangıç (Kayıt Durduruldu) Görünümü
+### Başlangıç (Kayıt Durduruldu) — Koyu Siber Telemetri Rayı
 ![Başlangıç Ekranı](docs/screenshot-1.png)
 
-### Aktif Kayıt, Renkli Olay Akışı ve Frekans Çubukları
+### Aktif Kayıt, Mekanik Keycap Rozetleri ve Frekans Çubukları
 ![Aktif Kayıt Ekranı](docs/screenshot-2.png)
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
