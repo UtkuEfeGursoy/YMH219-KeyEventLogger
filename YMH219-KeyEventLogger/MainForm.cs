@@ -21,6 +21,10 @@ public partial class MainForm : Form
 
     private void MainForm_Load(object? sender, EventArgs e)
     {
+        splitAna.FixedPanel = FixedPanel.Panel2;
+        splitAna.Panel2MinSize = 260;
+        splitAna.SplitterDistance = Math.Max(480, splitAna.ClientSize.Width - 290);
+
         dtpBaslangic.Value = DateTime.Now.Date;
         dtpBitis.Value = DateTime.Now.Date.AddDays(1).AddSeconds(-1);
         KayitDurumunuGuncelle();
