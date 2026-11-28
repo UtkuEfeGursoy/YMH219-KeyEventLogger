@@ -1,55 +1,101 @@
-# YMH 219 — KeyMatrix Telemetry (Eğitsel Key Event Logger)
+<div align="center">
+
+# KeyMatrix Telemetry — Eğitsel Klavye Olay İzleyici (`YMH219-KeyEventLogger`)
+
+**Yalnızca aktif pencere odaklı çalışan, mekanik tuş rozetli ve canlı frekans analizli koyu siber telemetri terminali.**
+
+[![.NET](https://img.shields.io/badge/.NET-8.0%20LTS-512BD4?style=flat-square)](https://dotnet.microsoft.com/)
+[![C#](https://img.shields.io/badge/C%23-12-239120?style=flat-square)](#)
+[![UI](https://img.shields.io/badge/UI-KeyMatrix%20Terminal-06B6D4?style=flat-square)](#tasarım-sistemi-ve-uiux-mimarisi)
+[![Scope](https://img.shields.io/badge/Kapsam-Aktif%20Pencere%20İçi-10B981?style=flat-square)](#güvenlik-ve-kapsam-sınırı)
+
+</div>
+
+---
 
 ## Proje Adı ve Kısa Açıklama
-**YMH219-KeyEventLogger**, Nesne Tabanlı Programlama (YMH 219) dersi kapsamında C# ve Windows Forms kullanılarak geliştirilmiş, yalnızca kendi penceresi odaktayken `KeyDown`, `KeyPress` ve `KeyUp` olaylarını izleyen eğitsel bir klavye olay telemetri uygulamasıdır. **v3.0 KeyMatrix Mimarisi** güncellemesiyle yatay üst bar kaldırılmış; sol koyu komut/telemetri rayı ve sağ canlı olay akışından oluşan iki bölmeli koyu terminal düzenine geçilmiştir.
 
-## Güvenlik ve Kapsam Sınırı
-Bu proje gerçek bir sistem keylogger'ı **değildir**:
-- Global keyboard hook (`SetWindowsHookEx` vb.) kullanmaz.
-- Arka planda/gizli çalışmaz, sistem başlangıcına eklenmez ve ağ üzerinden veri göndermez.
-- Yalnızca kendi formu aktifken yapılan tuş girişlerini yerel olarak gösterir ve `.txt` dosyasına aktarır.
+**YMH219-KeyEventLogger (KeyMatrix Telemetry)**, Nesne Tabanlı Programlama (`YMH 219`) dersi kapsamında geliştirilmiş, `KeyDown`, `KeyPress` ve `KeyUp` olay yaşam döngüsünü gerçek zamanlı görselleştiren, tarih/tür filtreleme ve `.txt` raporlama sunan eğitsel bir Windows Forms uygulamasıdır.
+
+> [!IMPORTANT]
+> **Güvenlik ve Kapsam Sınırı:** Bu proje gerçek bir sistem keylogger'ı **değildir**. Global keyboard hook (`SetWindowsHookEx`) kullanmaz, arka planda çalışmaz, başlangıca eklenmez ve ağ üzerinden veri göndermez; yalnızca kendi penceresi odaktayken olay izler.
+
+---
 
 ## Kullanılan Teknoloji ve NuGet Paketleri
-- **Dil ve Çatı:** C# 12 / .NET 8 (`net8.0-windows`)
-- **Arayüz:** Windows Forms + Özel GDI+ `MatrixControls` (`MatrixButton`, `MatrixKpiTile`, `MatrixTextInput`)
-- **Dosya İşlemleri:** `System.IO.StreamWriter`
-- **Harici NuGet Paketi:** Yok
+
+| Katman | Teknoloji / Bileşen | Rolü |
+| :--- | :--- | :--- |
+| **Hedef Çatı** | `.NET 8.0 (LTS)` (`net8.0-windows`) | Tüm ders/lab bilgisayarlarında sorunsuz Visual Studio 2022+ desteği |
+| **Dil & Arayüz** | C# 12 + Windows Forms + `MatrixControls` | Sol komut rayı + sağ koyu olay matrisi GDI+ bileşenleri |
+| **Dosya İşlemleri** | `System.IO.StreamWriter` | Filtrelenmiş veya tam olay listesinin sekme-ayrımlı `.txt` çıktısı |
+| **Harici NuGet Paketi** | Yok | Saf .NET 8 event modeli (`KeyPreview = true`) |
+
+---
 
 ## Kurulum ve Çalıştırma Adımları
+
+### 1. Visual Studio 2022+ ile Çalıştırma
 ```bash
 git clone https://github.com/UtkuEfeGursoy/YMH219-KeyEventLogger.git
+```
+1. `YMH219-KeyEventLogger.sln` çözüm dosyasını Visual Studio ile açın ve **`F5`** ile çalıştırın.
+
+### 2. .NET CLI ile Çalıştırma
+```bash
 cd YMH219-KeyEventLogger
 dotnet run --project YMH219-KeyEventLogger/YMH219-KeyEventLogger.csproj
 ```
 
-## Uygulamanın Temel Özellikleri
-- **Odak Kontrollü Tuş İzleme:** Sol rayda `Başlat` / `Durdur` / `Temizle`, `.txt Dışa Aktar` ve `KeyPress`/`KeyUp` filtre anahtarları.
-- **Zaman & Olay Türü Filtreleme:** Sağ üst test ve filtre şeridinden tarih/saat aralığına ek olarak olay türüne (`Tüm Olaylar`, `KeyDown`, `KeyPress`, `KeyUp`) göre filtreleme.
-- **Canlı İstatistikler & Neon Frekans Çubukları:** `Toplam Olay`, `KeyDown Sayısı`, `En Sık Tuş` kutucukları ve Camgöbeği (`#06B6D4`) yatay frekans analizi.
-- **.txt Dışa Aktarma:** Kayıtları `StreamWriter` ile sekme-ayrımlı `.txt` raporuna aktarma.
+---
 
-## Tasarım Mimarisi ve Metrikleri (Dark Cyber Matrix Split-Terminal)
-- **Yatay Üst Barsız İki Sütunlu Terminal:**
-  1. **Sol Komut ve Telemetri Rayı (`310px`, `#111827`):** Marka bloğu, canlı kayıt durum rozeti (`KAYIT AKTİF` / `KAYIT DURDURULDU`), kontrol butonları, KPI kutuları ve frekans listesi.
-  2. **Sağ Olay Akış Matrisi (`#0B0F19`):** Mekanik tuş rozetleri (`Keycap`), `KeyDown` (`#06B6D4` Camgöbeği), `KeyPress` (`#8B5CF6` Menekşe), `KeyUp` (`#F59E0B` Kehribar) kapsülleri ve altta tek satırlık güvenlik kapsam bildirimi.
-- **Odak Güvenliği:** Tüm kontrol butonlarında `TabStop = false` ayarlıdır; böylece kayıt sırasında `Space` veya `Enter` tuşları butonları tetiklemez.
+## Uygulamanın Temel Özellikleri
+
+- **Pencere İçi Olay Yakalama (`KeyLogManager`):** `Başlat` / `Durdur` / `Temizle` kontrolleri, renkli durum rozeti (`KAYIT AKTİF` / `KAYIT DURDURULDU`) ve seçilebilir `KeyPress`/`KeyUp` anahtarları.
+- **Zaman & Olay Türü Filtresi:** Sağ üst şeritteki tarih-saat seçicileri ve olay türü (`Tüm Olaylar`, `KeyDown`, `KeyPress`, `KeyUp`) ile anlık kayıt süzme.
+- **Canlı KPI & Frekans Analizi:** `TOPLAM OLAY`, `KEYDOWN SAYISI`, `EN SIK TUŞ` sayaçları ve sol rayda Camgöbeği neon yatay frekans çubukları.
+- **Odak Güvenliği (`TabStop = false`):** Kayıt sırasında `Space` veya `Enter` tuşlarının yanlışlıkla buton tetiklemesini önleyen kontrol koruması.
+
+---
+
+## Tasarım Sistemi ve UI/UX Mimarisi
+
+| Tasarım Boyutu | Uygulanan Karar |
+| :--- | :--- |
+| **Yerleşim Geometrisi** | Yatay üst barsız 2 bölmeli terminal: **Sol Komut/Telemetri Rayı** (`310px`) + **Sağ Olay Akış Matrisi** (`Esnek`) |
+| **Renk Paleti** | Derin Matris `#0B0F19` · Obsidian Ray `#111827` · Camgöbeği (`KeyDown`) `#06B6D4` · Menekşe (`KeyPress`) `#8B5CF6` · Kehribar (`KeyUp`) `#F59E0B` |
+| **Görsel Kodlama** | Zaman damgası (`Consolas`), olay türü kapsülü, mekanik tuş başlığı (`Keycap`) rozeti ve karakter detayı |
+
+---
 
 ## Son Güncelleme — Neler Değişti (v3.0)?
-- **Yatay Üst Bar Kaldırıldı:** Koyu Siber Matris (`MatrixControls.cs`) sol komut rayı + sağ terminal düzeni sıfırdan tasarlandı.
-- **Türkçe Karakter ve E2E Doğrulama:** `tr-TR` kültürüne uygun büyük harf (`İ`/`I`) KPI başlıkları düzeltildi; kayıt başlatma, olay biriktirme, en sık tuş sıralaması, tarih/tür filtreleme ve `.txt` dışa aktarma uçtan uca test edildi.
+
+- **Üst Bar Kaldırılarak Split-Terminal Kuruldu:** Önceki ortak başlık şeridi silindi; uygulamaya özgü koyu siber telemetri arayüzü (`MatrixControls.cs`) yazıldı.
+- **Türkçe Kültür (`tr-TR`) & E2E Doğrulama:** KPI başlıklarındaki `I`/`İ` dönüşümü düzeltildi; kayıt, frekans sıralama, tarih/tür filtreleme ve `.txt` dışa aktarma uçtan uca doğrulandı.
+
+---
 
 ## Ekran Görüntüleri
 
-### Başlangıç (Kayıt Durduruldu) — Koyu Siber Telemetri Rayı
+### 1. Başlangıç Durumu — Koyu Siber Komut Rayı ve Bekleme Modu
 ![Başlangıç Ekranı](docs/screenshot-1.png)
 
-### Aktif Kayıt, Mekanik Keycap Rozetleri ve Frekans Çubukları
+### 2. Aktif Kayıt — Mekanik `Keycap` Rozetleri ve Canlı Frekans Çubukları
 ![Aktif Kayıt Ekranı](docs/screenshot-2.png)
 
+---
+
 ## Bilinen Sınırlamalar / Geliştirme Notları
-- Güvenlik sınırları gereği uygulama odağını kaybettiğinde tuş olaylarını yakalamaz.
+
+- **Neden `.NET 8.0 (LTS)` Seçildi?** Farklı bilgisayarlarda ve Visual Studio 2022+ sürümlerinde uyumluluk sorunu yaşanmaması için uzun süreli destek (LTS) sürümü olan `.NET 8.0` hedeflenmiştir; `.NET 8` ve `.NET 10` dâhil güncel SDK'larla sorunsuz derlenir.
+- Güvenlik sınırları gereği pencere odağını kaybettiğinde klavye girişlerini izlemez.
+
+---
 
 ## Öğrenci Bilgileri
-- **Adı Soyadı:** Utku Efe Gürsoy
-- **Öğrenci Numarası:** 250542005
-- **Ders:** Nesne Tabanlı Programlama (YMH 219)
+
+| Alan | Bilgi |
+| :--- | :--- |
+| **Adı Soyadı** | Utku Efe Gürsoy |
+| **Öğrenci Numarası** | `250542005` |
+| **Ders** | Nesne Tabanlı Programlama (`YMH 219`) |
