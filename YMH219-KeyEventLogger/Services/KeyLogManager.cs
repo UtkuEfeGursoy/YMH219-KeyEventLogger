@@ -49,17 +49,24 @@ public class KeyLogManager
             .ToList();
     }
 
-    public List<KeyEventRecord> FilterByDateRange(DateTime start, DateTime end)
+    public List<KeyEventRecord> FilterRecords(DateTime start, DateTime end, string? eventTypeFilter = null)
     {
         if (end < start)
         {
             (start, end) = (end, start);
         }
 
-        return _records
-            .Where(r => r.Timestamp >= start && r.Timestamp <= end)
-            .ToList();
+        IEnumerable<KeyEventRecord> query = _records.Where(r => r.Timestamp >= start && r.Timestamp <= end);
+        if (!string.IsNullOrWhiteSpace(eventTypeFilter) &&
+            !string.Equals(eventTypeFilter, "Tüm Olaylar", StringComparison.OrdinalIgnoreCase))
+        {
+            query = query.Where(r => string.Equals(r.EventType, eventTypeFilter, StringComparison.OrdinalIgnoreCase));
+        }
+
+        return query.ToList();
     }
+
+    public List<KeyEventRecord> FilterByDateRange(DateTime start, DateTime end) => FilterRecords(start, end);
 
     public void ExportToTxt(string filePath, IEnumerable<KeyEventRecord>? recordsToExport = null)
     {
